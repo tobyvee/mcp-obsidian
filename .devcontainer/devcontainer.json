@@ -1,0 +1,22 @@
+{
+  "name": "mcp-obsidian",
+  // Tracks the latest supported Go 1.x; the MCP SDK requires Go >= 1.25.
+  "image": "mcr.microsoft.com/devcontainers/go:1-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {}
+  },
+  // NOTE: the vault lives on a Cryptomator macFUSE mount on the HOST, which a
+  // container cannot see. Use this devcontainer for building/testing only; run
+  // the server natively on the host to reach the unlocked vault.
+  // Install deps and the linter used by `make lint`.
+  "postCreateCommand": "go mod download && curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/install.sh | sh -s -- -b $(go env GOPATH)/bin",
+  "customizations": {
+    "vscode": {
+      "extensions": ["golang.go"],
+      "settings": {
+        "go.useLanguageServer": true,
+        "go.lintTool": "golangci-lint"
+      }
+    }
+  }
+}

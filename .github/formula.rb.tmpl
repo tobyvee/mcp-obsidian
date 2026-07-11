@@ -1,0 +1,36 @@
+class McpObsidian < Formula
+  desc "MCP server exposing your local Obsidian vault over stdio"
+  homepage "https://github.com/tobyvee/mcp-obsidian"
+  version "__VERSION__"
+  license "MIT"
+
+  on_macos do
+    on_arm do
+      url "https://github.com/tobyvee/mcp-obsidian/releases/download/v__VERSION__/mcp-obsidian-darwin-arm64"
+      sha256 "__SHA_DARWIN_ARM64__"
+    end
+    on_intel do
+      url "https://github.com/tobyvee/mcp-obsidian/releases/download/v__VERSION__/mcp-obsidian-darwin-amd64"
+      sha256 "__SHA_DARWIN_AMD64__"
+    end
+  end
+
+  on_linux do
+    on_arm do
+      url "https://github.com/tobyvee/mcp-obsidian/releases/download/v__VERSION__/mcp-obsidian-linux-arm64"
+      sha256 "__SHA_LINUX_ARM64__"
+    end
+    on_intel do
+      url "https://github.com/tobyvee/mcp-obsidian/releases/download/v__VERSION__/mcp-obsidian-linux-amd64"
+      sha256 "__SHA_LINUX_AMD64__"
+    end
+  end
+
+  def install
+    bin.install Dir["mcp-obsidian-*"].first => "mcp-obsidian"
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/mcp-obsidian -version")
+  end
+end

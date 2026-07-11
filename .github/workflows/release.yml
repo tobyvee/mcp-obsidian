@@ -110,10 +110,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- Formula/mcp-obsidian.rb; then
+          git add Formula/mcp-obsidian.rb
+          # Stage first, then check the index: a diff against the work tree
+          # misses a brand-new (untracked) formula on the first release.
+          if git diff --cached --quiet; then
             echo "formula already up to date"
           else
-            git add Formula/mcp-obsidian.rb
             git commit -m "mcp-obsidian ${TAG}"
             git push
           fi
